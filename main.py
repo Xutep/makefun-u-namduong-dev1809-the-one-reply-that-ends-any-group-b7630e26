@@ -12,9 +12,19 @@ REPLY = (
 )
 
 
+def validate(reply: str) -> str:
+    """Enforce the gate: 1-280 UTF-8 characters, at most 25 words."""
+    if not 1 <= len(reply) <= 280:
+        raise ValueError("reply must be 1 to 280 characters")
+    if len(reply.split()) > 25:
+        raise ValueError("reply must be 25 words or fewer")
+    if not reply.strip():
+        raise ValueError("reply must not be only white space")
+    return reply
+
+
 def main() -> None:
-    assert 1 <= len(REPLY) <= 280
-    assert len(REPLY.split()) <= 25
+    validate(REPLY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(REPLY + "\n")
